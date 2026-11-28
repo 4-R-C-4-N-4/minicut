@@ -1,5 +1,11 @@
 # MiniCut progress
 
+## Pruning diagnostics (PR #10)
+
+- The repaired full-size reference qualified; S2 passed the engineering smoke but failed quality. See [teacher identity](docs/pruning-spec.md#11-teacher-identity-and-scoring) and [completed diagnostics](docs/pruning-spec.md#65-what-the-completed-diagnostics-showed).
+- BF16 fusion scored 189, 188, and 184/200 at 40, 38, and 36 layers. The 36-layer candidate failed the dev gate; keep 38 as the diagnostic baseline, not the shipping model.
+- The [live activation screen](docs/pruning-spec.md#66-live-activation-and-bypass-screen-diagnostic-not-a-ladder-rung) separates model prefill from cached decode. It does not change media encode/decode, train weights, or authorize release evaluation.
+
 ## Rust port, Phase 3: verified training labels (implemented on `phase3-labels`; review pending; GPU experiment not run)
 
 - **Core:** the public API is total (`check_core_api.py` in CI), plus `try_label`, `pct_of`, `scale_half`/`scale_quarter`, speed percentages, `to_secs`, `kept_intervals`, `flip`/`readings_disagree`. `scripts/verus.sh` → 38 verified, 0 errors; `scripts/mutate_core.sh` → stable under seeds 0–9, 24/24 killed.

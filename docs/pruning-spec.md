@@ -1,6 +1,7 @@
 # MiniCut pruning spec: finding the smallest model that can still do the job
 
-Status: reviewed proposal — doc only. No training is authorized by this spec.
+Status: reviewed proposal with completed diagnostic evidence. This spec does
+not itself authorize additional training or a release run.
 Date: 2026-11-26
 Base: `main` at `d79051a` (Merge PR #8, near-miss sweep)
 Author: Muse, for Ivy — for review by the local agent.
@@ -78,12 +79,10 @@ scheduled arms.
   template drift must be checked explicitly — it has already
   bitten this project twice (`isolate`, `720p`; see Appendix A).
 
-### 1.1 Teacher identity and scoring — unresolved, must be named before any run
+### 1.1 Teacher identity and scoring
 
-This is the biggest open item in the spec, and it was underspecified
-in v1 of this doc. There is no single settled "fine-tuned 2B teacher"
-yet, and the two baseline numbers in circulation measure different
-things:
+The baseline numbers at the time of the original proposal measured
+different things:
 
 - **Verification-only baselines (historical, not comparable):**
   v2 94.5%, v3 95.5% (191/200). These scored whether the *executed
@@ -116,8 +115,13 @@ things:
     adopted reference. Its range was 180–191 and it has not been
     qualified on the release benchmark.
 
-There is no accepted tuned teacher. Before scheduling the ladder, select a
-2B recipe that passes the existing pilot gate at each of at least three
+The qualified reference is the preselected seed 1 of the verified v3
+13-label repair: 189/200 historical dev, and 34/38 release versus 25/38
+stock with no stock pass lost and all 38 sources preserved in both arms.
+It is the stock Q4_K_M base plus the separately pinned LoRA adapter, not
+the merged BF16 experimental control (190/200). Do not replace the
+qualified reference with a diagnostic control. For a replacement reference,
+select a 2B recipe that passes the pilot gate at each of at least three
 predeclared seeds, then pin a reference artifact using a selection rule
 written before evaluation (not the best development score). Record the HF
 revision, adapter/data hashes and seeds, merge status, GGUF hash and quant,
@@ -583,7 +587,9 @@ MiniCPM depth fit if its tokenizer differs.
    (`minicut/llm/client.py`); the model card's sampling recommendations
    are not the pilot configuration.
 4. Measure held-out loss and evaluate on the pinned paired dev roster.
-   Expand only after the smoke confirms export, memory headroom and cost.
+   Export, memory headroom and cost are necessary but not sufficient to
+   expand. The completed S2 smoke passed engineering and failed quality;
+   do not queue the original ladder on the strength of that smoke.
    The existing 100-step LoRA pilots took about 8.5 min each including
    conversion and both eval arms; this is not a full-FT estimate. Proposed
    first allocation is one S2 smoke capped at 100 updates and 30 minutes
@@ -605,6 +611,69 @@ MiniCPM depth fit if its tokenizer differs.
   deployment measurements.
 - A reproducible comparison that changes depth alone. Any curve is a
   secondary descriptive result; an unidentifiable fit is not a blocker.
+
+### 6.5 What the completed diagnostics showed
+
+The 24-layer S2 smoke exported and served a standalone Q4_K_M artifact
+within its resource budget, but scored 160/200 versus its same-device
+qualified-reference replay at 188/200, with four new keep/remove inversions.
+The same recovered student at BF16 scored 168/200 and still inverted two
+cases. In the separate matched BF16 attribution, the unrecovered activation-
+ranked slice scored 0/200 (nonblank but unparseable replies), versus 190/200
+for the merged 42-layer control. Recovery restored useful behavior; neither
+recovery nor higher precision restored quality. These are not minimum-depth
+results, and different reference artifacts are not interchangeable.
+
+| Depth | Pairs fused in this rung (original 42-layer IDs, zero-based) | BF16 fused | Same-depth deletion | Fused GGUF |
+|---|---|---:|---:|---:|
+| 40 | (16,17), (37,38) | 189/200 | 187/200 | 4.85 GB |
+| 38 | (5,6), (31,32) | 188/200 | 176/200 | 4.66 GB |
+| 36 | (18,19), (34,35) | 184/200 | 178/200 | 4.47 GB |
+
+At each rung, prior fitted blocks stayed fixed and only the two new
+standard Llama/SiLU successors were fitted to the corresponding teacher
+pair outputs. Fusion won each matched deletion comparison. The 38-layer
+diagnostic lost one scale-argument case versus 40 and kept the same three
+inadequate required clarifications, with no inversions or unnecessary asks.
+The 36-layer run fell below its 186-pass floor and added two inversions,
+one required-clarification failure and one unnecessary ask versus 38.
+Stop that sequential ladder at 36; 38 is the smallest passing fusion
+diagnostic tested so far, not a production or release-qualified model.
+No compressed candidate ran the release suite.
+
+### 6.6 Live activation and bypass screen (diagnostic, not a ladder rung)
+
+Start from the pinned fused38 BF16 checkpoint. Keep its four prior fitted
+blocks fixed. Use audited calibration rows and a disjoint check split;
+never use frozen dev or release to nominate masks. Record attention/MLP
+branch and whole-block residual changes at decision positions, with
+distributions per tool and phase, not a mean across all prompt tokens.
+Measure the causal effect of deterministic bypasses on tool and argument
+likelihood, including keep/remove, scale and required clarification fields.
+Nominate a bounded shortlist and test promising bypasses jointly. Separate
+attention-only and MLP-only probes from whole-block probes. A quiet residual
+or low average token NLL alone is not evidence that a block is safe to remove.
+
+Measure prompt encoding (prefill) and autoregressive decoding separately.
+Prefill metrics cover input tokens and the first next-token decision;
+decode metrics cover cached continuation tokens and later decision fields.
+Use the same prompt, tokenization and forced continuation for paired
+diagnostics. Build a fresh KV cache for every arm and apply its bypass
+consistently from prefill through decode; do not call a mask switch on a
+stale cache a phase-only intervention. If a bypass cannot preserve valid
+cached execution, report its cached decode as unmeasured. Report prefill
+and decode token counts, their separate times/rates, and paired decision
+changes; instrumented timings are not deployed latency claims. MiniCut's
+LLM is decoder-only: prompt encoding here means prefill, not another model.
+ffmpeg media decode and encode are separate wrapper work. Keep that path
+unchanged, and report its latency separately in any deployment comparison.
+
+Use bypasses only to screen. Consider static pruning when a bypass preserves
+both phases; consider fusion when bypassing harms decisions that a fitted
+neighbor might recover. No dynamic dropout, training, GGUF export, or
+release replay is part of this diagnostic. A subsequent physical candidate
+still needs matched BF16 generation and the score, inversion and clarification
+gates; low local fit error or improved teacher-forced loss cannot waive them.
 
 ## 7. Role of the grammar / Verus core in the floor
 
@@ -671,12 +740,12 @@ Vocab surgery, a clarify contract change, KL, mixed general-text training,
 width and sub-1B arms are deferred. The smaller pretrained checkpoint is
 an optional independent control, not a teacher prerequisite.
 
-Still required before using the GPU: approve the numerical margin and
-stability guard; qualify and pin the reference teacher; approve the first
-smoke and the memory recipe, then approve remaining GPU-hours after the
-smoke. Confirm the deployment target and whether RAM or latency is the
-binding budget before promoting a winner. A doc merge is not authorization
-to start training.
+The reference and first smoke are complete (§§1.1, 6.5). The failed 36-layer
+gate leaves the original depth ladder unscheduled. Any physical candidate
+after the live screen needs a separate bounded experiment and a declared
+margin and stability guard. Confirm the deployment target and whether RAM
+or latency is the binding budget before promoting a winner. A doc merge is
+not authorization to start training.
 
 ## Appendix A. Context the reviewer needs without hunting the repo
 
