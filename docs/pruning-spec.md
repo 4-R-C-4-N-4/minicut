@@ -640,6 +640,8 @@ one required-clarification failure and one unnecessary ask versus 38.
 Stop that sequential ladder at 36; 38 is the smallest passing fusion
 diagnostic tested so far, not a production or release-qualified model.
 No compressed candidate ran the release suite.
+See the [evidence ledger](evidence/pruning/evidence.md) for report hashes,
+paired regressions, and failed engineering attempts.
 
 ### 6.6 Live activation and bypass screen (diagnostic, not a ladder rung)
 
