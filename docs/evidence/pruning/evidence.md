@@ -16,3 +16,18 @@ Engineering findings: BF16 HF merge failed parity; an unsharded FP32 retry hit t
 The first live-activation probe was a read-only feasibility run: two prompts, two block skips, no measured real branch or joint skips. It used arm-specific greedy continuations, so post-divergence margins are not paired at a common prefix. It is not selection evidence; saved result `activation-probe/rank_result.json`, SHA-256 `c3638cd570f60f9d0b5f85c651a47c5fae354be11e8c67cfeb6713ec9b19e139`.
 
 The forced-prefix follow-up completed on the RTX 4070 in 12.6 s with a sampled device peak of 5,346 MiB. It measured prefill and cached decode separately with fresh caches, screening block/attention/MLP bypasses at layers 0–3 (zero-based in fused38) on two ranking and two check prompts, three continuation steps per prompt. This is also feasibility only: the runner did not verify task-field token spans, and its reported joint mask applied two different forward overrides to layer 0, so the second replaced the first rather than composing distinct interventions. Do not use it to nominate a physical cut or claim a speedup. Same report path, new SHA-256 `df045e15a0919b32944a0236b10e3c64d18eda418b8218e582f56dae5bc2d290`.
+
+### Decision-aligned bypass screen
+
+The corrected screen used one row per tool from each of the two audited splits (9 ranking, 9 check). It verified the serving token prefix, located JSON field values by tokenizer offsets, and scored the same forced assistant tokens with a fresh cache per arm. It screened 7 fused38 positions (4, 10, 11, 16, 24, 31, 36; zero-based) × 3 modes, measured all three joint combinations of the best three whole-block skips on ranking, and rechecked the best joint mask plus one single per mode on check. The ranking key was maximum critical-field NLL increase (trim, cut_out, scale, clarify), then mean field NLL increase. An increase is worse.
+
+| Check mask (fused38 coordinates) | Worst critical-field increase (nats/token) | Field | Mean field change |
+|---|---:|---|---:|
+| Block 31 | +0.0242 | clarify `missing` | −0.0113 |
+| Attention 4 | +0.1559 | clarify `tool` | +0.0032 |
+| MLP 16 | +0.0014 | trim `tool` | −0.0051 |
+| Blocks 16 and 31 | +0.0264 | cut_out `start` | −0.0458 |
+
+The joint mask had a worse critical-field increase on ranking (+0.0977), and it is exactly the mask already tested as physical 36-layer deletion (178/200, three inversions). Fitting its successors improved the score to 184/200 with two inversions; the small check split does not override either failure. The two distinct hypotheses still worth isolating are removing block 31 alone (a 37-layer candidate) and removing only the MLP at 16; neither has a generated verdict. No fit, physical export or release run was performed here. The bypasses preserve attention cache updates, so probe timing cannot establish a deployment speedup. Baseline median prefill was 53.55 ms, and median cached decode was 12.22 ms/token across the 9 check rows; measured separately, not a combined latency.
+
+Saved `activation-probe/aligned.0w4eLw/report.json`, SHA-256 `f2546fdc5561c1ffbb213846b75ea735287caa9a924191870554abfd855e65f3`; bounded run 139.6 s, sampled GPU peak 5,679 MiB. Runner `activation-probe/aligned.py` SHA-256 `f6334849fbce2d93c8657d1b2019c4ea21744e56f660e47cc1e8e835fe9e4db3`; probe module SHA-256 `0111290fd38c0997940d02334e1338f4c067f6ef3760c50fe9b9e38c48cfbe0e`.
