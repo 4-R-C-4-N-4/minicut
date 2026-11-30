@@ -1,5 +1,11 @@
 # MiniCut progress
 
+## 1.0.0 release (model + setup/serve/demo)
+
+- Released model: the qualified reference (verified v3 13-label repair, seed 1, preselected), unchanged bytes. The adapter is `minicut-v1-minicpm5-2b-lora.gguf` (SHA `15a34067…`) on openbmb's stock Q4_K_M (SHA `ec2d5801…`, pinned revision `8ad02b78…`). Release benchmark 34/38 vs 25/38 stock; development 189/200 vs 167/200. Evidence: `docs/release/v1/`. Card: `release/huggingface/README.md`.
+- `minicut setup` (pinned, hash-checked downloads; config), `minicut serve` (evaluated llama-server flags) and `minicut demo`. Requests default to the configured server. Every printed demo request and README example was checked against the released adapter before release.
+- Training data committed: `training/train_verified_v3_repaired.jsonl` (`f53eeede…`).
+
 ## Rust port, Phase 3: verified training labels (implemented on `phase3-labels`; review pending; GPU experiment not run)
 
 - **Core:** the public API is total (`check_core_api.py` in CI), plus `try_label`, `pct_of`, `scale_half`/`scale_quarter`, speed percentages, `to_secs`, `kept_intervals`, `flip`/`readings_disagree`. `scripts/verus.sh` → 38 verified, 0 errors; `scripts/mutate_core.sh` → stable under seeds 0–9, 24/24 killed.

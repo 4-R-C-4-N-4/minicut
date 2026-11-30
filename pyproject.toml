@@ -1,12 +1,15 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "minicut"
-version = "0.1.0"
+version = "1.0.0"
 description = "Local ffmpeg editor driven by MiniCPM5-2B + LoRA (JSON tool calls, llama.cpp + GBNF)"
 requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+readme = "README.md"
 dependencies = [
     "numpy>=1.26",
     "pillow>=10",
@@ -15,6 +18,11 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://github.com/4-R-C-4-N-4/minicut"
+Model = "https://huggingface.co/4rc4n4/minicut-minicpm5-2b-GGUF"
+Changelog = "https://github.com/4-R-C-4-N-4/minicut/blob/main/CHANGELOG.md"
 
 [project.scripts]
 minicut = "minicut.cli:main"

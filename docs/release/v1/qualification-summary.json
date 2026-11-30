@@ -1,0 +1,43 @@
+{
+  "development_pass": true,
+  "selected_seed": 1,
+  "development": {
+    "1": {
+      "gate_pass": true,
+      "new_inversions_vs_control": [],
+      "new_unnecessary_vs_control_count": false,
+      "new_unnecessary_ids_vs_control": [],
+      "new_probe_clarifies_vs_control": [],
+      "seed_passes": true
+    },
+    "2": {
+      "gate_pass": true,
+      "new_inversions_vs_control": [],
+      "new_unnecessary_vs_control_count": false,
+      "new_unnecessary_ids_vs_control": [],
+      "new_probe_clarifies_vs_control": [],
+      "seed_passes": true
+    },
+    "3": {
+      "gate_pass": true,
+      "new_inversions_vs_control": [],
+      "new_unnecessary_vs_control_count": false,
+      "new_unnecessary_ids_vs_control": [],
+      "new_probe_clarifies_vs_control": [],
+      "seed_passes": true
+    }
+  },
+  "qualified": true,
+  "release": {
+    "qualified": true,
+    "regressions": [],
+    "sources_unchanged": {
+      "stock": 38,
+      "reference": 38
+    },
+    "intent_pass": {
+      "stock": 25,
+      "reference": 34
+    }
+  }
+}
