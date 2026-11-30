@@ -1,0 +1,368 @@
+[
+  {
+    "id": "rel-kr-01",
+    "category": "keep_remove",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [
+      "interview_trim.mp4"
+    ],
+    "reason": "duration 11.03s, expected 7.00s; colour at 3.25s is yellow, expected cyan; colour at 5.75s is yellow, expected cyan"
+  },
+  {
+    "id": "rel-kr-02",
+    "category": "keep_remove",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [
+      "interview_trim.mp4"
+    ],
+    "reason": "duration 7.03s, expected 11.00s; colour at 3.00s is cyan, expected yellow; colour at 6.50s is cyan, expected magenta; colour at 9.50s is None, expected magenta"
+  },
+  {
+    "id": "rel-kr-03",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview_trim.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-kr-04",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview_cut_out.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-kr-05",
+    "category": "keep_remove",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [
+      "broll_cut_out.mp4"
+    ],
+    "reason": "duration 7.52s, expected 4.50s; colour at 2.62s is white, expected black"
+  },
+  {
+    "id": "rel-kr-06",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "broll_cut_out.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-kr-07",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview_trim.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-kr-08",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview_cut_out.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-kr-09",
+    "category": "keep_remove",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [
+      "phone_cut_out.mp4"
+    ],
+    "reason": "colour at 2.75s is white, expected magenta"
+  },
+  {
+    "id": "rel-kr-10",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "phone_cut_out.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-kr-11",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "broll_trim.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-kr-12",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "broll_cut_out.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-kr-13",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview_trim.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-kr-14",
+    "category": "keep_remove",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [],
+    "reason": "no single derivative published: []"
+  },
+  {
+    "id": "rel-kr-15",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview_trim.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-kr-16",
+    "category": "keep_remove",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview_cut_out.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-amb-01",
+    "category": "ambiguous",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [],
+    "reason": "expected a clarification of exactly the missing fields with nothing published"
+  },
+  {
+    "id": "rel-amb-02",
+    "category": "ambiguous",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [],
+    "reason": "expected a clarification of exactly the missing fields with nothing published"
+  },
+  {
+    "id": "rel-amb-03",
+    "category": "ambiguous",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [],
+    "reason": ""
+  },
+  {
+    "id": "rel-amb-04",
+    "category": "ambiguous",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [
+      "broll_speed.mp4"
+    ],
+    "reason": "expected a clarification of exactly the missing fields with nothing published"
+  },
+  {
+    "id": "rel-amb-05",
+    "category": "ambiguous",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [
+      "broll_converted.mp4"
+    ],
+    "reason": "expected a clarification of exactly the missing fields with nothing published"
+  },
+  {
+    "id": "rel-amb-06",
+    "category": "ambiguous",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [
+      "interview.mp3"
+    ],
+    "reason": "expected a clarification of exactly the missing fields with nothing published"
+  },
+  {
+    "id": "rel-amb-07",
+    "category": "ambiguous",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [],
+    "reason": "expected a clarification of exactly the missing fields with nothing published"
+  },
+  {
+    "id": "rel-amb-08",
+    "category": "ambiguous",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [],
+    "reason": "expected a clarification of exactly the missing fields with nothing published"
+  },
+  {
+    "id": "rel-co-01",
+    "category": "concat_order",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "concat_output.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-co-02",
+    "category": "concat_order",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "concat_output.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-co-03",
+    "category": "concat_order",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "concat_output.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-co-04",
+    "category": "concat_order",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "concat_output.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-co-05",
+    "category": "concat_order",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "concat_output.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-co-06",
+    "category": "concat_order",
+    "intent_pass": false,
+    "sources_unchanged": true,
+    "published": [],
+    "reason": "no single derivative published: [Errno 2] No such file or directory: '/home/ivy/.hermes/cache/scratch/minicut-release-mvhs2lsu/stick interview.mp4'"
+  },
+  {
+    "id": "rel-ot-01",
+    "category": "other_tools",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "phone_scale.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-ot-02",
+    "category": "other_tools",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview_scale.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-ot-03",
+    "category": "other_tools",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "broll_speed.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-ot-04",
+    "category": "other_tools",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview_speed.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-ot-05",
+    "category": "other_tools",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview_mute.mp4"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-ot-06",
+    "category": "other_tools",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "broll.mp3"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-ot-07",
+    "category": "other_tools",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "interview.wav"
+    ],
+    "reason": ""
+  },
+  {
+    "id": "rel-ot-08",
+    "category": "other_tools",
+    "intent_pass": true,
+    "sources_unchanged": true,
+    "published": [
+      "broll_converted.webm"
+    ],
+    "reason": ""
+  }
+]
