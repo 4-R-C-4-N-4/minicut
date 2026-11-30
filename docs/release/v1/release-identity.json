@@ -1,0 +1,37 @@
+{
+  "source_commit": "c0c1ba73017c943a12a02cd97bb67a1b5552c767",
+  "seed": 1,
+  "adapter_merged": false,
+  "adapter_sha256": "15a3406774eb85b81efaf0e325e23d05d5f6c25df7b3a798497ca6efa51a25e9",
+  "data_sha256": "f53eeede2a5819cbee3be5b43e35f748dfdfc73115f1c750a632099060cd532e",
+  "factory_fingerprints": {
+    "/home/ivy/programs/llama.cpp/build/bin/llama-server": "d07bfc865747c99ab0117049570b84c125a811a65a65f76b9cb8df5b90d4c324",
+    "/home/ivy/programs/llama.cpp/convert_lora_to_gguf.py": "3c5f109f3d7a5ef530ea388d8e994512df6f544ce1aa8b2e39be446223637b93",
+    "/home/ivy/programs/openbmb/MiniCPM5-2B/MiniCPM5-2B-Q4_K_M.gguf": "ec2d5801640099e97d8d7e8003ad4d81f336e757811f03a26173dddf386602fd",
+    "/home/ivy/.cache/huggingface/hub/models--openbmb--MiniCPM5-2B/snapshots/42433e90dad95123ab87729fd7011e7110629556/config.json": "59613157e5357d62bcb121e04cb90f2170b43d789b142380c12c3d4277d95180",
+    "/home/ivy/.cache/huggingface/hub/models--openbmb--MiniCPM5-2B/snapshots/42433e90dad95123ab87729fd7011e7110629556/tokenizer.json": "3e065a558a034185fe299917b398685c1facd0169a9eea1e629eb30c171fed81",
+    "/home/ivy/Work/minicut/training/train_lora.py": "8deb1bffb5a0c01ab343a615d219ee6892142da00339a2f84e5ee9701b9c6445",
+    "/home/ivy/Work/minicut/training/evaluate_pilot.py": "ddced775e5f372dc20dc86d1a9c7d72249eed9c4be306fd1ee324b9158db2b05",
+    "/home/ivy/Work/minicut/training/output/v3-label-repair-qualification-20261126-202203/train_verified_v3.repaired.jsonl": "f53eeede2a5819cbee3be5b43e35f748dfdfc73115f1c750a632099060cd532e",
+    "/home/ivy/Work/minicut/eval/run_eval.py": "eb2734b3a9b378a2239f246c12919e5ef46982cb7633f8620b837f57ff00a300",
+    "/home/ivy/Work/minicut/minicut/llm/prompts.py": "62d4d0af899b86fa93aa6dd0c184c102cf8ff59afe16ae1e280ba3988e2acba6",
+    "/home/ivy/Work/minicut/minicut/grammar/minicut.gbnf": "efa7969359ccc9d1490fcd1bd9062c227c56d45ed41358e074b5bbcf466298f8",
+    "/home/ivy/Work/minicut/eval/eval_seen.jsonl": "7541706d783b327a75867120c5a0c2cd10c93d0102f5ef2b4f4152af34598c55",
+    "/home/ivy/Work/minicut/eval/eval_unseen_combo.jsonl": "da84e33877ce8083fbe94202bf9c779e0c10c784181a973f2be9c5d927d89860",
+    "/home/ivy/Work/minicut/eval/eval_unseen_fixture.jsonl": "c958771a204095853c1d69572e6574a4c486e3295f81b10783c1fc565ef4f738",
+    "/home/ivy/Work/minicut/eval/eval_unseen_paraphrase.jsonl": "cded0c44eaf9c101939996f862d0931dbd18517384a8a3d6a7639a93a5d0e2db",
+    "/home/ivy/Work/minicut/training/output/v3-label-repair-qualification-20261126-202203/treatment-s1/early.gguf": "3867cc74bcb3ddf78c4ac9f753e6d7c304f53b48b5e6bf12b53d7048c170bc19",
+    "/home/ivy/Work/minicut/training/output/v3-label-repair-qualification-20261126-202203/treatment-s1/final.gguf": "15a3406774eb85b81efaf0e325e23d05d5f6c25df7b3a798497ca6efa51a25e9"
+  },
+  "release_pin": {
+    "cases.jsonl": "3629c7edbe0adeeed6fca162314cc5c12469d9ef2be7802035dc0a5bd8e4e312",
+    "fixtures.json": "69c26cb477c77e113f6721a7c0196c30ccf32fe6c37e0fec4efa0f83456df32b",
+    "cases": 38,
+    "categories": {
+      "keep_remove": 16,
+      "ambiguous": 8,
+      "concat_order": 6,
+      "other_tools": 8
+    }
+  }
+}

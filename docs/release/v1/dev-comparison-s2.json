@@ -1,0 +1,254 @@
+{
+  "all": {
+    "n": 200,
+    "stock_pass": 167,
+    "final_pass": 188,
+    "gains": [
+      "eval_seen-007",
+      "eval_seen-008",
+      "eval_seen-010",
+      "eval_seen-045",
+      "eval_seen-046",
+      "eval_seen-049",
+      "eval_unseen_combo-006",
+      "eval_unseen_combo-009",
+      "eval_unseen_combo-017",
+      "eval_unseen_combo-018",
+      "eval_unseen_combo-026",
+      "eval_unseen_combo-046",
+      "eval_unseen_combo-047",
+      "eval_unseen_combo-050",
+      "eval_unseen_fixture-005",
+      "eval_unseen_fixture-007",
+      "eval_unseen_fixture-020",
+      "eval_unseen_fixture-045",
+      "eval_unseen_fixture-047",
+      "eval_unseen_fixture-049",
+      "eval_unseen_paraphrase-011",
+      "eval_unseen_paraphrase-012",
+      "eval_unseen_paraphrase-015",
+      "eval_unseen_paraphrase-047",
+      "eval_unseen_paraphrase-049",
+      "eval_unseen_paraphrase-050"
+    ],
+    "regressions": [
+      "eval_seen-027",
+      "eval_seen-047",
+      "eval_unseen_combo-048",
+      "eval_unseen_fixture-026",
+      "eval_unseen_fixture-046"
+    ]
+  },
+  "by_split": {
+    "eval_seen": {
+      "n": 50,
+      "stock_pass": 43,
+      "final_pass": 47,
+      "gains": [
+        "eval_seen-007",
+        "eval_seen-008",
+        "eval_seen-010",
+        "eval_seen-045",
+        "eval_seen-046",
+        "eval_seen-049"
+      ],
+      "regressions": [
+        "eval_seen-027",
+        "eval_seen-047"
+      ]
+    },
+    "eval_unseen_combo": {
+      "n": 50,
+      "stock_pass": 39,
+      "final_pass": 46,
+      "gains": [
+        "eval_unseen_combo-006",
+        "eval_unseen_combo-009",
+        "eval_unseen_combo-017",
+        "eval_unseen_combo-018",
+        "eval_unseen_combo-026",
+        "eval_unseen_combo-046",
+        "eval_unseen_combo-047",
+        "eval_unseen_combo-050"
+      ],
+      "regressions": [
+        "eval_unseen_combo-048"
+      ]
+    },
+    "eval_unseen_fixture": {
+      "n": 50,
+      "stock_pass": 44,
+      "final_pass": 48,
+      "gains": [
+        "eval_unseen_fixture-005",
+        "eval_unseen_fixture-007",
+        "eval_unseen_fixture-020",
+        "eval_unseen_fixture-045",
+        "eval_unseen_fixture-047",
+        "eval_unseen_fixture-049"
+      ],
+      "regressions": [
+        "eval_unseen_fixture-026",
+        "eval_unseen_fixture-046"
+      ]
+    },
+    "eval_unseen_paraphrase": {
+      "n": 50,
+      "stock_pass": 41,
+      "final_pass": 47,
+      "gains": [
+        "eval_unseen_paraphrase-011",
+        "eval_unseen_paraphrase-012",
+        "eval_unseen_paraphrase-015",
+        "eval_unseen_paraphrase-047",
+        "eval_unseen_paraphrase-049",
+        "eval_unseen_paraphrase-050"
+      ],
+      "regressions": []
+    }
+  },
+  "keep_remove": {
+    "n": 64,
+    "stock_pass": 52,
+    "final_pass": 62,
+    "gains": [
+      "eval_seen-007",
+      "eval_seen-008",
+      "eval_seen-010",
+      "eval_unseen_combo-006",
+      "eval_unseen_combo-009",
+      "eval_unseen_fixture-005",
+      "eval_unseen_fixture-007",
+      "eval_unseen_paraphrase-011",
+      "eval_unseen_paraphrase-012",
+      "eval_unseen_paraphrase-015"
+    ],
+    "regressions": []
+  },
+  "inversions": {
+    "stock": 3,
+    "final": 0,
+    "new": []
+  },
+  "unnecessary_clarifications": {
+    "stock": 12,
+    "final": 4
+  },
+  "fit": {
+    "stock": {
+      "clarify": [
+        0,
+        4
+      ],
+      "concat": [
+        2,
+        4
+      ],
+      "convert": [
+        4,
+        4
+      ],
+      "cut_out": [
+        4,
+        4
+      ],
+      "extract_audio": [
+        3,
+        4
+      ],
+      "mute": [
+        2,
+        4
+      ],
+      "scale": [
+        4,
+        4
+      ],
+      "speed": [
+        4,
+        4
+      ],
+      "trim": [
+        4,
+        4
+      ]
+    },
+    "early": {
+      "clarify": [
+        4,
+        4
+      ],
+      "concat": [
+        4,
+        4
+      ],
+      "convert": [
+        4,
+        4
+      ],
+      "cut_out": [
+        4,
+        4
+      ],
+      "extract_audio": [
+        4,
+        4
+      ],
+      "mute": [
+        3,
+        4
+      ],
+      "scale": [
+        4,
+        4
+      ],
+      "speed": [
+        4,
+        4
+      ],
+      "trim": [
+        4,
+        4
+      ]
+    },
+    "final": {
+      "clarify": [
+        4,
+        4
+      ],
+      "concat": [
+        4,
+        4
+      ],
+      "convert": [
+        4,
+        4
+      ],
+      "cut_out": [
+        4,
+        4
+      ],
+      "extract_audio": [
+        4,
+        4
+      ],
+      "mute": [
+        4,
+        4
+      ],
+      "scale": [
+        4,
+        4
+      ],
+      "speed": [
+        2,
+        4
+      ],
+      "trim": [
+        4,
+        4
+      ]
+    }
+  },
+  "gate_pass": true
+}

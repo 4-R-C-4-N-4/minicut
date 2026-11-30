@@ -1,7 +1,9 @@
 # MiniCut pruning spec: finding the smallest model that can still do the job
 
-Status: reviewed proposal with completed diagnostic evidence. This spec does
-not itself authorize additional training or a release run.
+Status: phase 1 (depth) closed 2026-11-30; see §6.7. The qualified
+reference shipped as MiniCut 1.0.0. Follow-ups (vocabulary trimming,
+lower-bit quantization) are planned as separate work. This spec does not
+itself authorize additional training or a release run.
 Date: 2026-11-26
 Base: `main` at `d79051a` (Merge PR #8, near-miss sweep)
 Author: Muse, for Ivy — for review by the local agent.
@@ -677,6 +679,52 @@ release replay is part of this diagnostic. A subsequent physical candidate
 still needs matched BF16 generation and the score, inversion and clarification
 gates; low local fit error or improved teacher-forced loss cannot waive them.
 
+### 6.7 Phase 1 conclusion
+
+Phase 1 asked for the smallest tested depth that passes at full vocabulary
+and fixed width. Answer, as a measured bracket on the 200-case dev roster
+(no release run for any compressed model):
+
+- **Smallest passing:** 38 layers by pairwise fusion, 188/200 BF16, no
+  inversions, against the merged 42-layer control at 190/200.
+- **Next smaller, failing:** 36 layers by fusion, 184/200 with two new
+  keep/remove inversions (floor 186).
+- **Big step:** the 24-layer S2 slice failed after its 100-update recovery
+  (168 BF16, 160 Q4_K_M, four new inversions vs 188). This is a failure of
+  that recovery budget, not evidence that 24 layers are insufficient.
+- **Not run:** the two remaining bypass-screen hypotheses (block 31 alone
+  for 37 layers; the MLP at 16 alone). They could at most move the bracket
+  by about one layer.
+
+Why the ladder stops here. The deployed artifact is the Q4_K_M base plus
+the 1.0 adapter. Measured in that file (openbmb `MiniCPM5-2B-Q4_K_M.gguf`,
+1,556 MB of tensors), one transformer block is 26.6–29.9 MB (mean 28.2 MB),
+so the passing 38-layer cut saves about 113 MB (7%), at a 2-case dev cost (188 vs 190).
+Latency is not a constraint either: a MiniCut call takes about 0.3 s on the
+RTX 3090, and cached decode was 12.2 ms/token on the RTX 4070. Further depth
+gains would need a much larger recovery budget (§6.3) for a small byte
+saving. The depth question is therefore answered for this phase, and no
+compressed model replaces the 1.0 release.
+
+Planned follow-ups (separate PRs, not authorized by this spec):
+
+1. **Vocabulary trimming (§4.1).** In the same Q4_K_M file the two
+   vocabulary matrices are 370 MB (24%): `token_embd` 150.4 MB (Q4_K) and
+   `output` 219.3 MB (Q6_K). MiniCut needs English, digits and JSON. As
+   arithmetic, keeping ~16k of 130,560 tokens would remove ~325 MB, about
+   three times the 38-layer cut, without touching the transformer blocks.
+   Prerequisites: a retained-token set derived from the training corpus,
+   prompts, grammar and both benchmark rosters' *character* coverage (never
+   their content); a remapped tokenizer whose tokenization of every
+   training and eval prompt is identical; GGUF surgery on both matrices;
+   and exact logit parity on the retained tokens before any scoring.
+2. **Lower-bit quantization (§4.4).** Re-quantize the shipped base (Q3_K_M,
+   Q2_K) and score base + 1.0 adapter on dev and release against the 1.0
+   record. Near-free to test with the existing eval.
+
+Both follow-ups use the 1.0.0 artifact as the reference and the §5 gates
+(dev margin, no new inversions, release no-regression).
+
 ## 7. Role of the grammar / Verus core in the floor
 
 This is the part that makes MiniCut's floor lower than a
@@ -743,7 +791,9 @@ width and sub-1B arms are deferred. The smaller pretrained checkpoint is
 an optional independent control, not a teacher prerequisite.
 
 The reference and first smoke are complete (§§1.1, 6.5). The failed 36-layer
-gate leaves the original depth ladder unscheduled. Any physical candidate
+gate leaves the original depth ladder unscheduled, and §6.7 closes phase 1:
+the next levers, aimed at download and RAM size, are vocabulary trimming and
+quantization. Any physical candidate
 after the live screen needs a separate bounded experiment and a declared
 margin and stability guard. Confirm the deployment target and whether RAM
 or latency is the binding budget before promoting a winner. A doc merge is

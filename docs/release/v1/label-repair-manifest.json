@@ -1,0 +1,210 @@
+{
+  "changed_lines_1based": [
+    16,
+    36,
+    121,
+    280,
+    640,
+    643,
+    649,
+    705,
+    728,
+    1335,
+    1351,
+    1729,
+    1916
+  ],
+  "rows": [
+    {
+      "line_1based": 16,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "base_30s",
+      "prompt": "cut the first 18.5 seconds of a.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 18.5 seconds of a.mp4, or keep only the first 18.5 seconds of a.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"a.mp4\", \"start\": 0.0, \"end\": 18.5, \"output\": \"a_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          18500,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 36,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "portrait_30s",
+      "prompt": "cut the first 5.5 seconds of a.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 5.5 seconds of a.mp4, or keep only the first 5.5 seconds of a.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"a.mp4\", \"start\": 0.0, \"end\": 5.5, \"output\": \"a_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          5500,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 121,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "silent_30s",
+      "prompt": "cut the first 6 seconds of clip.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 6 seconds of clip.mp4, or keep only the first 6 seconds of clip.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"clip.mp4\", \"start\": 0.0, \"end\": 6.0, \"output\": \"clip_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          6000,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 280,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "portrait_30s",
+      "prompt": "cut the first 22 seconds of clip.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 22 seconds of clip.mp4, or keep only the first 22 seconds of clip.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"clip.mp4\", \"start\": 0.0, \"end\": 22.0, \"output\": \"clip_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          22000,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 640,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "silent_30s",
+      "prompt": "cut the first 22 seconds of clip2.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 22 seconds of clip2.mp4, or keep only the first 22 seconds of clip2.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"clip2.mp4\", \"start\": 0.0, \"end\": 22.0, \"output\": \"clip2_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          22000,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 643,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "portrait_30s",
+      "prompt": "cut the first 2.5 seconds of output1.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 2.5 seconds of output1.mp4, or keep only the first 2.5 seconds of output1.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"output1.mp4\", \"start\": 0.0, \"end\": 2.5, \"output\": \"output1_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          2500,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 649,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "silent_30s",
+      "prompt": "cut the first 14.5 seconds of edit.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 14.5 seconds of edit.mp4, or keep only the first 14.5 seconds of edit.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"edit.mp4\", \"start\": 0.0, \"end\": 14.5, \"output\": \"edit_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          14500,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 705,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "portrait_30s",
+      "prompt": "cut the first 19.5 seconds of movie.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 19.5 seconds of movie.mp4, or keep only the first 19.5 seconds of movie.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"movie.mp4\", \"start\": 0.0, \"end\": 19.5, \"output\": \"movie_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          19500,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 728,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "short_10s",
+      "prompt": "cut the first 3 seconds of take1.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 3 seconds of take1.mp4, or keep only the first 3 seconds of take1.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"take1.mp4\", \"start\": 0.0, \"end\": 3.0, \"output\": \"take1_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          3000,
+          10000
+        ]
+      ]
+    },
+    {
+      "line_1based": 1335,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "silent_30s",
+      "prompt": "cut the first 12 seconds of clip2.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 12 seconds of clip2.mp4, or keep only the first 12 seconds of clip2.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"clip2.mp4\", \"start\": 0.0, \"end\": 12.0, \"output\": \"clip2_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          12000,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 1351,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "portrait_30s",
+      "prompt": "cut the first 11 seconds of clip3.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 11 seconds of clip3.mp4, or keep only the first 11 seconds of clip3.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"clip3.mp4\", \"start\": 0.0, \"end\": 11.0, \"output\": \"clip3_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          11000,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 1729,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "base_30s",
+      "prompt": "cut the first 12 seconds of clip.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 12 seconds of clip.mp4, or keep only the first 12 seconds of clip.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"clip.mp4\", \"start\": 0.0, \"end\": 12.0, \"output\": \"clip_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          12000,
+          30000
+        ]
+      ]
+    },
+    {
+      "line_1based": 1916,
+      "template_id": "v3_amb_cut_first",
+      "fixture": "base_30s",
+      "prompt": "cut the first 4.5 seconds of part1.mp4",
+      "old_assistant": "{\"tool\": \"clarify\", \"question\": \"Do you want to remove the first 4.5 seconds of part1.mp4, or keep only the first 4.5 seconds of part1.mp4?\", \"missing\": []}",
+      "new_assistant": "{\"tool\": \"cut_out\", \"input\": \"part1.mp4\", \"start\": 0.0, \"end\": 4.5, \"output\": \"part1_cut_out.mp4\"}",
+      "meaning_kept": [
+        [
+          4500,
+          30000
+        ]
+      ]
+    }
+  ],
+  "sha256": {
+    "train_verified_v3.jsonl_original": "b2b9a689fce5223910aaf2a0efdc3c4bf6d442e74c69fae23a2dfe43445675a3",
+    "train_verified_v3_meta.jsonl_original": "d5cc5101e1be94bc553d079152b45bdebc18665eacae7d01629ea442a2e622b2",
+    "train_verified_v3.jsonl_original_recheck": "b2b9a689fce5223910aaf2a0efdc3c4bf6d442e74c69fae23a2dfe43445675a3",
+    "train_verified_v3.repaired.jsonl": "f53eeede2a5819cbee3be5b43e35f748dfdfc73115f1c750a632099060cd532e"
+  },
+  "other_2306_lines_unchanged": true,
+  "total_lines": 2319,
+  "changed_count": 13
+}

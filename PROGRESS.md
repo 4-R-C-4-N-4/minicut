@@ -1,8 +1,16 @@
 # MiniCut progress
 
-## Pruning diagnostics (PR #10)
+## 1.0.0 release (model + setup/serve/demo)
 
-- The repaired full-size reference qualified; S2 passed the engineering smoke but failed quality. See [teacher identity](docs/pruning-spec.md#11-teacher-identity-and-scoring) and [completed diagnostics](docs/pruning-spec.md#65-what-the-completed-diagnostics-showed).
+- Released model: the qualified reference (verified v3 13-label repair, seed 1, preselected), unchanged bytes. The adapter is `minicut-v1-minicpm5-2b-lora.gguf` (SHA `15a34067…`) on openbmb's stock Q4_K_M (SHA `ec2d5801…`, pinned revision `8ad02b78…`). Release benchmark 34/38 vs 25/38 stock; development 189/200 vs 167/200. Evidence: `docs/release/v1/`. Card: `release/huggingface/README.md`.
+- `minicut setup` (pinned, hash-checked downloads; config), `minicut serve` (evaluated llama-server flags) and `minicut demo`. Requests default to the configured server. Every printed demo request and README example was checked against the released adapter before release.
+- Training data committed: `training/train_verified_v3_repaired.jsonl` (`f53eeede…`).
+
+## Pruning, phase 1: closed (PR #10)
+
+- **Result:** the smallest passing depth tested is 38 layers (pairwise fusion, 188/200 BF16); 36 failed (184, 2 new inversions). See [the phase 1 conclusion](docs/pruning-spec.md#67-phase-1-conclusion). The depth ladder is closed: at Q4_K_M four layers are ~113 MB (7%) of the shipped 1.56 GB base, so depth alone cannot make MiniCut meaningfully smaller.
+- **Next (planned, separate PR):** vocabulary trimming (the two vocab matrices are 370 MB, 24% of the Q4_K_M file) and lower-bit quantization of the shipped artifact, both scored against the 1.0 release.
+- The repaired full-size reference qualified (and shipped as 1.0.0); S2 passed the engineering smoke but failed quality. See [teacher identity](docs/pruning-spec.md#11-teacher-identity-and-scoring) and [completed diagnostics](docs/pruning-spec.md#65-what-the-completed-diagnostics-showed).
 - BF16 fusion scored 189, 188, and 184/200 at 40, 38, and 36 layers. The 36-layer candidate failed the dev gate; keep 38 as the diagnostic baseline, not the shipping model.
 - The [live activation screen](docs/pruning-spec.md#66-live-activation-and-bypass-screen-diagnostic-not-a-ladder-rung) separates model prefill from cached decode. It does not change media encode/decode, train weights, or authorize release evaluation.
 
@@ -25,7 +33,16 @@
   - verified data: 0 inversions (0/4) and 190–191, except one collapse at v2 seed 1 (175, 18 unnecessary "keep or remove?" clarifies on plain keep/remove requests).
   - No reliable score difference.
 - **Near-miss pairs (`train_verified_v3`):** each ambiguous clarify row ships with unambiguous partners (same file, same seconds), and the gate keeps partners only with their anchor. Seeds 1–3 gave 182 / 191 / 180, which **did not stabilise** (v2: 175 / 190 / 190). Every weak verified run flips the dev prompt "cut the first 10 seconds off clip.mp4" (4 dev cases) into a clarify. Verified data still has 0 new inversions in 7/7 runs.
-- **Next (decision):** drop the `v3_amb_cut_first` ("… of X") ambiguity, and/or ablate reading-ambiguous rows entirely, then re-sweep.
+- **Phrasebook (Ivy, 2026-11-25: "don't deliberately confuse the model"; plan `docs/plans/2026-11-25-phrasebook.md`):**
+  - Keep vs remove has one rule: wording that names the result keeps it, wording that names a part removes it.
+  - "cut the first N seconds of X" is a cut. No keep/remove ambiguity rows remain.
+  - `minicut --help` prints the phrasebook.
+  - `train_verified_v4`: all acceptance checks PASS, and the phrasebook agrees with all 674 trim/cut labels.
+- **Phrasebook sweep (v4, seeds 1–3): 180 / 186 / 186, mean 184.0** (v1 data 189.3, v2 185.0, v3 184.3).
+  - It did not help, and inversions returned at 2 of 3 seeds.
+  - The new unsupported rows (all offering "mute X") spread to real mute requests.
+  - Across versions, only verified data over-clarifies (v1: 0/0/0). Its clarify targets are twice as long and always quote a full tool request ("For example: …"); that is the leading hypothesis.
+- **Next (decision):** v5 = short v1-style clarify questions plus only the v1 "make X quiet" row, then sweep.
 
 ## Rust port, Phase 3: plan notes
 
