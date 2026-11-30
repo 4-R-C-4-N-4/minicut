@@ -42,7 +42,12 @@
   - It did not help, and inversions returned at 2 of 3 seeds.
   - The new unsupported rows (all offering "mute X") spread to real mute requests.
   - Across versions, only verified data over-clarifies (v1: 0/0/0). Its clarify targets are twice as long and always quote a full tool request ("For example: …"); that is the leading hypothesis.
-- **Next (decision):** v5 = short v1-style clarify questions plus only the v1 "make X quiet" row, then sweep.
+- **Short questions (`train_verified_v5`, seeds 1–3): 179 / 188 / 192, mean 186.3** (board: `eval/PILOT_BOARD.md`).
+  - Clarify questions are v1-style (median 40 characters, no example request); only the v1 "make X quiet" unsupported row remains.
+  - No trim or cut_out request over-clarified at any seed, so the long example-quoting targets look like the keep/remove over-clarify cause.
+  - Seed 3 (192, 0 unnecessary clarifies) is the best verified run; the mean is still below v1 data (189.3).
+  - Remaining: mute requests answered with mute/extract_audio clarifies (13 at seed 1), and the two v4 inversions returned at seed 2 (gate fail).
+- **Next (decision):** compare mute and extract_audio rows between v1 and v5 data; more seeds before trusting 2–3 point mean differences.
 
 ## Rust port, Phase 3: plan notes
 

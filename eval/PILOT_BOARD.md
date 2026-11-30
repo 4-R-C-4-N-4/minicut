@@ -130,3 +130,32 @@ Local evidence: `training/output/sweep-verified_v3-s{1,2,3}/`.
 **Next (decision needed; the example suggestions implement the "suggest MiniCut's own phrasings" rule):** v5 = v4 with short v1-style questions (the phrasebook is now in `--help`, so it doesn't need to be in every answer) and only the v1 "make X quiet" unsupported row. If that removes the over-clarify, the suggestion text was the cause.
 
 Local evidence: `training/output/sweep-verified_v4-s{1,2,3}/`.
+
+## Short clarify questions (`train_verified_v5`, seeds 1–3)
+
+`train_verified_v5` is v4 with v1-style clarify questions (median 40 characters, no filename, no 'For example: "…"' request) and only the v1 "make X quiet" unsupported row. All runs were graded by today's grader, and every board was re-verified on CPU (`training.factory board`).
+
+| Data | Seed 1 | Seed 2 | Seed 3 | Mean | New inversions (seeds) | Unnecessary clarifies (s1/s2/s3) |
+|---|---:|---:|---:|---:|---|---|
+| pilot v1 | 191 | 188 | 189 | 189.3 | 3 of 3 | 0 / 0 / 0 |
+| verified v2 | 175 | 190 | 190 | 185.0 | 0 of 3 | 18 / 1 / 2 |
+| verified v3 (near-miss) | 182 | 191 | 180 | 184.3 | 0 of 3 | 7 / 1 / 13 |
+| verified v4 (phrasebook) | 180 | 186 | 186 | 184.0 | 2 of 3 | 8 / 1 / 7 |
+| verified v5 (short questions) | 179 | 188 | **192** | 186.3 | 1 of 3 | 13 / 1 / 0 |
+
+Per run: seed 1 gains/regressions 19 / 7, keep/remove 62/64, gate pass; seed 2 24 / 3, 60/64, gate **fail**; seed 3 27 / 2, 62/64, gate pass.
+
+**Reading.**
+- Seed 3 (192) is the best verified run so far, with 0 unnecessary clarifies. The mean (186.3) is still below v1 data (189.3), so no claimed improvement.
+- The keep/remove over-clarify is gone: no trim or cut_out request became a clarify at any seed (v4 seed 1 had 3).
+- What remains is the audio boundary. All 13 seed-1 clarifies are mute requests: "remove the audio from clip.mp4" → "Do you want to mute the video only, or extract audio to mp3?", "make a silent version of clip.mp4" and "strip the sound …" → "Which audio format should I extract to?" (v1's extract_audio question), "drop the audio track …" → "Which audio track should I mute?". Seed 2 has one ("silence clip.mp4" → the "make X quiet" answer).
+- Inversions returned at seed 2, the same two prompts as v4: "clip.mp4 without the part from 5 to 10 seconds" and "take the 0 to 5 second bit out of clip.mp4" became trim.
+- "scale clip.mp4 to 720p" on the portrait fixture regresses at every seed (2 cases): the model answers 720x1280, the frozen label is 1280x720. v1 data does the same (seed 1); v4 passed it at seeds 2–3. It is a portrait reading of "720p" that the training rows don't settle (no row says "720p"); the frozen eval is unchanged.
+
+**Reading of the hypothesis.** Short questions removed the keep/remove over-clarify, which supports "the long example-quoting targets caused it". They did not remove the mute/extract_audio confusion or make inversions stable.
+
+**Next (decision needed):**
+- Mute vs extract_audio: v1 data never confuses them, so compare the audio rows (wordings and the share of extract_audio missing-format clarifies) between v1 and v5.
+- More seeds before trusting any mean difference of 2–3 points.
+
+Local evidence: `training/output/sweep-verified_v5-s{1,2,3}/`.
